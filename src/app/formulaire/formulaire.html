@@ -1,0 +1,38 @@
+<section class="form-page">
+  <div class="form-card">
+    <div class="form-header">
+      <span class="pill-badge">Two-Way Binding · Signal &amp; Model</span>
+      <h2>📝 Formulaire</h2>
+      <p>Saisie réactive avec <code>[(ngModel)]</code> sur un signal et <code>model()</code>.</p>
+    </div>
+
+    <form class="form-body" (ngSubmit)="envoyer()">
+      <div class="field-group">
+        <label for="email-input">Email :</label>
+        <input
+          id="email-input"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="exemple@mail.com"
+        />
+      </div>
+
+      <app-champ-nom [(nom)]="nom" />
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">✅ Envoyer</button>
+        <button class="btn btn-secondary" type="button" (click)="effacer()">🗑️ Effacer</button>
+      </div>
+    </form>
+
+    <div class="preview-box">
+      <h3>Aperçu en temps réel</h3>
+      <p><strong>Email :</strong> {{ email() || '—' }}</p>
+      <p><strong>Nom :</strong> {{ nom() || '—' }}</p>
+      @if (submitted()) {
+        <p class="success-msg">✔️ Formulaire envoyé (voir la console).</p>
+      }
+    </div>
+  </div>
+</section>

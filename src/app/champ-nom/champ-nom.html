@@ -1,0 +1,10 @@
+<div class="field-group">
+  <label for="champ-nom-input">Nom :</label>
+  <input
+    id="champ-nom-input"
+    type="text"
+    [value]="nom()"
+    (input)="changer($event)"
+    placeholder="Votre nom"
+  />
+</div>

@@ -7,6 +7,7 @@ import { Courses }         from './courses/courses';
 import { Articles }        from './articles/articles';
 import { Catalogue }       from './catalogue/catalogue';
 import { PanierComponent } from './panier/panier';
+import { Formulaire }      from './formulaire/formulaire';
 
 export const routes: Routes = [
   { path: '',          component: Home,            title: 'Accueil'   },
@@ -15,7 +16,8 @@ export const routes: Routes = [
   { path: 'header',    component: header,          title: 'Header'    },
   { path: 'courses',   component: Courses,         title: 'Cours'     },
   { path: 'articles',  component: Articles,        title: 'Articles'  },
-  { path: 'catalogue', component: Catalogue,       title: 'Catalogue' },
-  { path: 'panier',    component: PanierComponent, title: 'Panier'    },
+  { path: 'catalogue',  component: Catalogue,       title: 'Catalogue'  },
+  { path: 'panier',     component: PanierComponent, title: 'Panier'     },
+  { path: 'formulaire', component: Formulaire,      title: 'Formulaire' },
   { path: '**',        redirectTo: ''                                 },
 ];

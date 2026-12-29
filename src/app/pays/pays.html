@@ -1,0 +1,98 @@
+<section class="atlas">
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span> ATLAS INTERACTIF</span>
+      <h1>Pays du monde<span class="accent">.</span></h1>
+      <p>Explorez les pays, leurs capitales et leurs populations à travers les données de la Banque mondiale.</p>
+    </div>
+    <svg class="globe" viewBox="0 0 260 230" aria-hidden="true">
+      <defs>
+        <radialGradient id="globe-light" cx="30%" cy="24%" r="80%">
+          <stop offset="0%" stop-color="#60d9c4" />
+          <stop offset="100%" stop-color="#197e91" />
+        </radialGradient>
+        <clipPath id="sphere-clip"><circle cx="130" cy="114" r="84" /></clipPath>
+      </defs>
+      <ellipse cx="130" cy="114" rx="124" ry="42" transform="rotate(-25 130 114)" fill="none" stroke="#8be9d6" stroke-opacity=".45" />
+      <circle cx="130" cy="114" r="84" fill="url(#globe-light)" />
+      <g clip-path="url(#sphere-clip)" fill="#b6f3d1" opacity=".88">
+        <path d="M50 65 73 43 96 38 109 50 105 64 91 69 87 83 74 88 68 104 56 97Z" />
+        <path d="m82 99 18 4 15 17-4 19-12 19-8 24-9-12-3-22-9-20Z" />
+        <path d="m121 54 13-11 21 2 13-9 35 9 21 20-8 16-20-2-13 12-17-7-11 13-14-9-13 2-8-12Z" />
+        <path d="m126 95 21-4 20 15-3 21-15 26-13 7-9-19-9-19Z" />
+        <path d="m190 139 18-5 16 12-4 15-22 4-11-11Z" />
+      </g>
+      <g clip-path="url(#sphere-clip)" fill="none" stroke="#e4fff8" stroke-opacity=".3" stroke-width="1">
+        <ellipse cx="130" cy="114" rx="35" ry="84" />
+        <ellipse cx="130" cy="114" rx="65" ry="84" />
+        <path d="M46 114h168M54 80h152M54 148h152M72 55h116M72 173h116" />
+      </g>
+      <circle cx="130" cy="114" r="84" fill="none" stroke="#a3f4df" stroke-opacity=".75" />
+      <circle cx="28" cy="153" r="4" fill="#f9cb80" />
+      <circle cx="229" cy="72" r="3" fill="#f9cb80" />
+    </svg>
+  </header>
+
+  <div class="content">
+    <aside class="chooser">
+      <span class="section-label">01 · EXPLORER</span>
+      <h2>Choisir un pays</h2>
+      <p>Sélectionnez un pays pour consulter sa fiche.</p>
+      <label for="country">Destination</label>
+      <div class="select-wrap">
+        <select id="country" (change)="choisirPays($event)">
+          <option value="MAR">🇲🇦 Maroc</option>
+          <option value="FRA">🇫🇷 France</option>
+          <option value="JPN">🇯🇵 Japon</option>
+          <option value="CAN">🇨🇦 Canada</option>
+          <option value="EGY">🇪🇬 Égypte</option>
+        </select>
+      </div>
+    </aside>
+
+    <div class="results" aria-live="polite">
+      <span class="section-label">02 · FICHE PAYS</span>
+      @if (state(); as result) {
+        @if (result.status === 'loading') {
+          <div class="message"><span class="spinner"></span><p role="status">Chargement du pays…</p></div>
+        } @else if (result.status === 'error') {
+          <div class="message">
+            <p role="alert">Impossible de charger le pays.</p>
+            <button type="button" (click)="reessayer()">Réessayer</button>
+          </div>
+        } @else {
+          <article class="country-card">
+            <div class="country-heading">
+              <span class="flag" aria-hidden="true">{{ drapeau(result.data.pays.id) }}</span>
+              <div>
+                <span class="code">{{ result.data.pays.id }}</span>
+                <h2>{{ result.data.pays.name }}</h2>
+              </div>
+            </div>
+            <dl class="facts">
+              <div>
+                <dt>Capitale</dt>
+                <dd>{{ result.data.pays.capitalCity || 'Non renseignée' }}</dd>
+              </div>
+              <div>
+                <dt>Région</dt>
+                <dd>{{ result.data.pays.region.value }}</dd>
+              </div>
+              <div>
+                <dt>Population</dt>
+                <dd>
+                  @if (result.data.population !== null) {
+                    {{ result.data.population | number }}
+                  } @else {
+                    Non renseignée
+                  }
+                </dd>
+              </div>
+            </dl>
+          </article>
+        }
+      }
+    </div>
+  </div>
+  <footer class="source">Données fournies par <a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">la Banque mondiale ↗</a></footer>
+</section>

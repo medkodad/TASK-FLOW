@@ -65,3 +65,32 @@
 }
 .btn-add:hover:not(:disabled) { background: #1a237e; }
 .btn-add:disabled { background: #bdbdbd; cursor: not-allowed; }
+
+/* TaskFlow surfaces and controls */
+.card, .form-card, .about-card, .panier-summary, .table-wrapper, .empty-state, .product-card, .person-card {
+  border: 1px solid #dfe3ef;
+  border-radius: 1.15rem;
+  box-shadow: 0 5px 20px #24234d0b;
+}
+.btn-primary, .btn-add {
+  background: linear-gradient(110deg, #654bd8, #795ee8);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled), .btn-add:hover:not(:disabled) {
+  background: #5035bd;
+}
+.btn, .btn-add { border-radius: .7rem; font-weight: 650; }
+.btn:disabled, .btn-add:disabled { opacity: .55; cursor: not-allowed; }
+input:not([type=checkbox]), select {
+  background-color: #f8f8fd;
+  border-color: #d8dcee;
+  color: #20243e;
+}
+input[type=checkbox] { accent-color: #654bd8; }
+.empty { color: #626c85; border-color: #d4d7eb; background: #f8f8fd; border-radius: .9rem; }
+
+.product-card { overflow: hidden; }
+.product-image { padding: 1.7rem 1rem; background: radial-gradient(circle at 50% 40%,#fff 0%,#eae5ff 80%); }
+.product-info, .product-footer { padding: 1rem; }
+.product-name, .product-price { color: #302561; }
+.product-cat { background: #f0edff; color: #5035bd; }

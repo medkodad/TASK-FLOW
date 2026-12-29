@@ -1,0 +1,33 @@
+<section class="person-list-page">
+  <div class="header-bar">
+    <div>
+      <h2>👥 Liste des personnes</h2>
+      <p class="subtitle">Composant Parent (<code>PersonList</code>) + Enfant (<code>PersonComponent</code>)</p>
+    </div>
+    <span class="count-badge">{{ count() }} personne(s)</span>
+  </div>
+
+  <form class="add-form" (ngSubmit)="addPerson()">
+    <input type="text" [(ngModel)]="newPrenom" name="prenom" placeholder="Prénom" required />
+    <input type="text" [(ngModel)]="newNom" name="nom" placeholder="Nom" required />
+    <input type="email" [(ngModel)]="newEmail" name="email" placeholder="Email" required />
+    <select [(ngModel)]="newRole" name="role">
+      <option value="Développeur">Développeur</option>
+      <option value="Designer">Designer</option>
+      <option value="Chef de projet">Chef de projet</option>
+      <option value="Étudiant">Étudiant</option>
+    </select>
+    <button type="submit" class="btn btn-primary">➕ Ajouter</button>
+  </form>
+
+  @if (persons().length === 0) {
+    <p class="empty">📭 Aucune personne pour l'instant.</p>
+  } @else {
+    <div class="grid">
+      @for (p of persons(); track p.id) {
+        <app-person [person]="p" (remove)="removePerson($event)" />
+      }
+    </div>
+    <button class="btn btn-danger" (click)="clearAll()">🗑️ Tout vider</button>
+  }
+</section>

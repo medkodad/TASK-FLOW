@@ -99,3 +99,34 @@
   border: 2px dashed #ddd;
   border-radius: 10px;
 }
+
+/* TaskFlow surfaces and controls */
+.card, .form-card, .about-card, .panier-summary, .table-wrapper, .empty-state, .product-card, .person-card {
+  border: 1px solid #dfe3ef;
+  border-radius: 1.15rem;
+  box-shadow: 0 5px 20px #24234d0b;
+}
+.btn-primary, .btn-add {
+  background: linear-gradient(110deg, #654bd8, #795ee8);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled), .btn-add:hover:not(:disabled) {
+  background: #5035bd;
+}
+.btn, .btn-add { border-radius: .7rem; font-weight: 650; }
+.btn:disabled, .btn-add:disabled { opacity: .55; cursor: not-allowed; }
+input:not([type=checkbox]), select {
+  background-color: #f8f8fd;
+  border-color: #d8dcee;
+  color: #20243e;
+}
+input[type=checkbox] { accent-color: #654bd8; }
+.empty { color: #626c85; border-color: #d4d7eb; background: #f8f8fd; border-radius: .9rem; }
+
+:host { display: block; padding: 0; }
+.catalogue-page { padding: 0; }
+.toolbar { padding: 1.25rem; background: #fff; border: 1px solid #dfe3ef; border-radius: 1.15rem; box-shadow: 0 5px 20px #24234d0b; }
+.page-title { color: #20243e; font-size: 1.2rem; }
+.filters { flex-wrap: wrap; }
+.search-input, .cat-select { min-height: 2.75rem; }
+.result-count { color: #626c85; }

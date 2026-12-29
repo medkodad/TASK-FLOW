@@ -1,0 +1,11 @@
+<div class="person-card">
+  <div class="avatar">{{ person().prenom.charAt(0) }}{{ person().nom.charAt(0) }}</div>
+
+  <div class="person-info">
+    <h3>{{ person().prenom }} {{ person().nom }}</h3>
+    <p class="email">{{ person().email }}</p>
+    <span class="role-badge">{{ person().role }}</span>
+  </div>
+
+  <button class="btn-delete" (click)="onRemove()" title="Supprimer">🗑️</button>
+</div>

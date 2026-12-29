@@ -1,39 +1,65 @@
-<section class="hero-page">
-  <div class="hero-content">
-    <span class="pill-badge">Angular · Signals</span>
-
-    <h1 class="hero-title">
-      Organise ton travail,<br />
-      <span class="gradient-text">sans friction.</span>
-    </h1>
-
-    <p class="hero-subtitle">
-      TaskFlow est un petit espace pour gérer des tâches, des courses et un panier.
-    </p>
-
-    <a routerLink="/task" class="cta-btn">Commencer</a>
+<section class="home">
+  <div class="hero">
+    <div class="hero-content">
+      <span class="eyebrow"><span></span> VOTRE ESPACE ANGULAR</span>
+      <h1>Bienvenue sur <br /><em>TaskFlow.</em></h1>
+      <p>Un espace pour organiser vos tâches, explorer vos cours et retrouver tous vos outils au même endroit.</p>
+      <a routerLink="/task" class="cta">Commencer les tâches <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 260" fill="none">
+        <defs>
+          <linearGradient id="panel" x1="38" y1="26" x2="280" y2="222" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#a996ff" /><stop offset="1" stop-color="#5a49c6" />
+          </linearGradient>
+          <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#e5dcff" /><stop offset="1" stop-color="#9f8cff" />
+          </linearGradient>
+          <filter id="shadow" x="-30%" y="-40%" width="170%" height="190%">
+            <feGaussianBlur stdDeviation="10" />
+          </filter>
+        </defs>
+        <circle cx="174" cy="130" r="110" stroke="#a996ff" stroke-opacity=".22" />
+        <circle cx="174" cy="130" r="82" stroke="#a996ff" stroke-opacity=".18" />
+        <ellipse cx="170" cy="138" rx="155" ry="52" transform="rotate(-23 170 138)" stroke="#b8a8ff" stroke-opacity=".28" />
+        <rect x="53" y="51" width="231" height="158" rx="18" fill="#090b30" opacity=".5" filter="url(#shadow)" />
+        <g transform="rotate(-7 166 125)">
+          <rect x="52" y="42" width="232" height="165" rx="16" fill="url(#panel)" stroke="#c8baff" />
+          <rect x="62" y="52" width="212" height="145" rx="10" fill="#29264e" />
+          <circle cx="76" cy="64" r="3" fill="#f9a8d4" /><circle cx="86" cy="64" r="3" fill="#f9d28c" /><circle cx="96" cy="64" r="3" fill="#8ee8d2" />
+          <path d="M63 75h210" stroke="#ffffff" stroke-opacity=".12" />
+          <rect x="75" y="87" width="43" height="96" rx="6" fill="#38335f" />
+          <path d="M84 99h23M84 110h17M84 121h20" stroke="#a99af0" stroke-width="3" stroke-linecap="round" />
+          <rect x="128" y="87" width="132" height="38" rx="6" fill="#40366e" />
+          <path d="m137 114 18-9 16 4 18-15 16 7 18-8 25 7" stroke="#b8a7ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="128" y="134" width="132" height="20" rx="5" fill="#38335f" />
+          <rect x="128" y="162" width="132" height="20" rx="5" fill="#38335f" />
+          <path d="m136 144 3 3 6-7M136 172l3 3 6-7" stroke="#83e8d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M153 144h74M153 172h59" stroke="#9b8acb" stroke-width="3" stroke-linecap="round" />
+        </g>
+        <g transform="rotate(10 268 186)">
+          <rect x="243" y="161" width="50" height="50" rx="14" fill="#8fe3d2" stroke="#c6fff0" />
+          <path d="m256 186 8 8 15-17" stroke="#255b59" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <path d="m35 67 3 8 8 3-8 3-3 8-3-8-8-3 8-3zM299 48l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c8b7ff" />
+      </svg>
+    </div>
   </div>
 
-  <div class="cards-grid">
-    <a routerLink="/task" class="feature-card featured">
-      <div class="card-icon">📝</div>
-      <h3>Tâches</h3>
-      <p>Ajoute, colore et supprime tes tâches avec signals et pipes.</p>
-    </a>
-
-    <a routerLink="/courses" class="feature-card">
-      <div class="card-icon">📚</div>
-      <h3>Courses</h3>
-      <p>Liste d'articles réactive avec computed() et effect().</p>
-    </a>
-
-    <a routerLink="/catalogue" class="feature-card">
-      <div class="card-icon">🛒</div>
-      <h3>Catalogue</h3>
-      <p>Produits, panier et total via un service injectable.</p>
-    </a>
+  <div class="section-heading">
+    <div><span class="overline">DÉCOUVRIR</span><h2>Vos espaces</h2></div>
+    <span class="count">{{ features.length }} espaces</span>
   </div>
-
-  <!-- Section À propos sur la page d'accueil -->
-
+  <div class="features">
+    @for (feature of features; track feature.path; let i = $index) {
+      <a class="feature" [routerLink]="feature.path" [attr.data-tone]="i % 4">
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="feature.icon" /></svg>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+        <h3>{{ feature.label }}</h3>
+        <p>{{ feature.description }}</p>
+      </a>
+    }
+  </div>
 </section>
